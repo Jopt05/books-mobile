@@ -8,6 +8,7 @@ import { fonts } from '../theme/typography';
 import { useLanguage } from '../context/LanguageContext';
 import { StarRating } from './StarRating';
 import { UserAvatar } from './UserAvatar';
+import { ReviewLikeButton } from './ReviewLikeButton';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -91,6 +92,8 @@ export function ReviewCard({ review, isOwn = false, onDelete }: ReviewCardProps)
           )}
         </View>
       )}
+
+      {!isOwn && <ReviewLikeButton review={review} />}
     </View>
   );
 }

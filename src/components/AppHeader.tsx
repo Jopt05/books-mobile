@@ -5,7 +5,7 @@ import { useRouter, useNavigation } from 'expo-router';
 import { DrawerActions } from '@react-navigation/native';
 import { useTheme } from '../hooks/useTheme';
 import { fonts } from '../theme/typography';
-import { UserAvatar } from './UserAvatar';
+import { ProfileMenu } from './ProfileMenu';
 import { useAuth } from '../context/AuthContext';
 
 interface AppHeaderProps {
@@ -80,9 +80,7 @@ export function AppHeader({
       ) : null}
 
       {showAvatar ? (
-        <TouchableOpacity onPress={() => router.push('/(main)/(profile)')}>
-          <UserAvatar uri={user?.avatar || null} size={40} />
-        </TouchableOpacity>
+        <ProfileMenu avatarUri={user?.avatar || null} size={40} />
       ) : (
         // Keep the title centered/spaced even without an avatar.
         <View style={styles.avatarPlaceholder} />
