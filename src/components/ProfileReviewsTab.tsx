@@ -5,7 +5,9 @@ import { useTheme } from '../hooks/useTheme';
 import { fonts } from '../theme/typography';
 import { useLanguage } from '../context/LanguageContext';
 import { getUserReviews, UserReview } from '../api/reviews';
+import { useAuth } from '../context/AuthContext';
 import { StarRating } from './StarRating';
+import { ReviewLikeButton } from './ReviewLikeButton';
 import { Loader } from './Loader';
 import { secureUrl } from '../utils/secureUrl';
 
@@ -25,6 +27,7 @@ export function ProfileReviewsTab({ username }: ProfileReviewsTabProps) {
   const { colors } = useTheme();
   const { t } = useLanguage();
   const navigation = useRouter();
+  const { user } = useAuth();
   const [reviews, setReviews] = useState<UserReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -120,6 +123,7 @@ export function ProfileReviewsTab({ username }: ProfileReviewsTabProps) {
               </View>
             )
           )}
+          {review.userId !== user?.id && <ReviewLikeButton review={review} />}
         </View>
       </View>
     </View>

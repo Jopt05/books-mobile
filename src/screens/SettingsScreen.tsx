@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Switch, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,6 +9,8 @@ import { fonts } from '../theme/typography';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useImport } from '../hooks/useImport';
+import { useNotificationPreferences } from '../hooks/useNotificationPreferences';
+import { useNotificationsContext } from '../context/NotificationsContext';
 import { FadeIn } from '../components/FadeIn';
 import { Loader } from '../components/Loader';
 import { AppHeader } from '../components/AppHeader';
@@ -27,6 +29,8 @@ export function SettingsScreen() {
   const [showDeactivateModal, setShowDeactivateModal] = useState(false);
   const [deactivating, setDeactivating] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
+  const { refresh } = useNotificationsContext();
+  const prefs = useNotificationPreferences({ onChange: refresh });
 
   const sources: { key: ImportSource; label: string }[] = [
     { key: 'goodreads', label: 'Goodreads' },
@@ -64,7 +68,59 @@ export function SettingsScreen() {
     <SafeAreaView style={[styles.flex, { backgroundColor: colors.background }]}>
       <AppHeader variant="back" title={t('settings.title')} />
 
-      <View style={styles.content}>
+      <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
+        {/* Notification preferences */}
+        <FadeIn direction="up">
+          <View style={[styles.card, styles.notifCard, { backgroundColor: colors.card }]}>
+            <Text style={[styles.cardTitle, { color: colors.text }]}>{t('notificationSettings.title')}</Text>
+            {prefs.loading ? (
+              <Loader />
+            ) : prefs.preferences ? (
+              <>
+                <View style={styles.switchRow}>
+                  <View style={styles.switchLabels}>
+                    <Text style={[styles.switchTitle, { color: colors.text }]}>{t('notificationSettings.inApp')}</Text>
+                    <Text style={[styles.switchDesc, { color: colors.textSecondary }]}>{t('notificationSettings.inAppDesc')}</Text>
+                  </View>
+                  <Switch
+                    value={prefs.preferences.inAppEnabled}
+                    onValueChange={(v) => prefs.updatePreference('inAppEnabled', v)}
+                    disabled={prefs.saving}
+                    trackColor={{ true: colors.primary, false: colors.border }}
+                    accessibilityLabel={t('notificationSettings.inApp')}
+                  />
+                </View>
+                <View style={styles.switchRow}>
+                  <View style={styles.switchLabels}>
+                    <Text style={[styles.switchTitle, { color: colors.text }]}>{t('notificationSettings.email')}</Text>
+                    <Text style={[styles.switchDesc, { color: colors.textSecondary }]}>{t('notificationSettings.emailDesc')}</Text>
+                  </View>
+                  <Switch
+                    value={prefs.preferences.emailEnabled}
+                    onValueChange={(v) => prefs.updatePreference('emailEnabled', v)}
+                    disabled={prefs.saving}
+                    trackColor={{ true: colors.primary, false: colors.border }}
+                    accessibilityLabel={t('notificationSettings.email')}
+                  />
+                </View>
+                {prefs.saved && !prefs.error ? (
+                  <Text style={[styles.switchDesc, { color: colors.textSecondary }]}>{t('notificationSettings.saved')}</Text>
+                ) : null}
+              </>
+            ) : null}
+            {prefs.error ? (
+              <Text style={[styles.errorText, { color: colors.error }]}>
+                {prefs.error === 'load' ? t('notificationSettings.loadError') : t('notificationSettings.saveError')}
+              </Text>
+            ) : null}
+            {prefs.error === 'load' ? (
+              <TouchableOpacity style={[styles.resetBtn, { backgroundColor: colors.border }]} onPress={prefs.reload}>
+                <Text style={[styles.resetText, { color: colors.textSecondary }]}>{t('notificationSettings.retry')}</Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
+        </FadeIn>
+
         {/* Import Section Card */}
         <FadeIn direction="up">
         <View style={[styles.card, { backgroundColor: colors.card }]}>
@@ -145,12 +201,9 @@ export function SettingsScreen() {
               </View>
 
               {result.details.length > 0 && (
-                <FlatList
-                  data={result.details}
-                  keyExtractor={(_, i) => String(i)}
-                  style={styles.detailsList}
-                  renderItem={({ item }) => (
-                    <View style={[styles.detailRow, { borderColor: colors.border }]}>
+                <ScrollView style={styles.detailsList} nestedScrollEnabled>
+                  {result.details.map((item, i) => (
+                    <View key={i} style={[styles.detailRow, { borderColor: colors.border }]}>
                       <Text style={[styles.detailTitle, { color: colors.text }]} numberOfLines={1}>{item.title}</Text>
                       <Text style={[styles.detailStatus, {
                         color: item.status === 'imported' ? '#16A34A' : item.status === 'failed' ? colors.error : colors.textSecondary
@@ -158,8 +211,8 @@ export function SettingsScreen() {
                         {item.status}
                       </Text>
                     </View>
-                  )}
-                />
+                  ))}
+                </ScrollView>
               )}
 
               <TouchableOpacity style={[styles.resetBtn, { backgroundColor: colors.border }]} onPress={handleReset}>
@@ -208,7 +261,7 @@ export function SettingsScreen() {
             </TouchableOpacity>
           </View>
         </FadeIn>
-      </View>
+      </ScrollView>
 
       <ConfirmModal
         visible={showDeactivateModal}
@@ -232,7 +285,12 @@ export function SettingsScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  content: { flex: 1, paddingHorizontal: 16 },
+  content: { paddingHorizontal: 16, paddingBottom: 24 },
+  notifCard: { marginBottom: 16 },
+  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 8 },
+  switchLabels: { flex: 1 },
+  switchTitle: { fontSize: 16, fontFamily: fonts.bold },
+  switchDesc: { fontSize: 14, marginTop: 2 },
   card: { borderRadius: 12, padding: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 3, elevation: 1 },
   cardTitle: { fontSize: 20, fontFamily: fonts.bold, marginBottom: 4 },
   cardDescription: { fontSize: 14, marginBottom: 16 },

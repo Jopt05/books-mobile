@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useFonts, RobotoCondensed_400Regular, RobotoCondensed_700Bold } from '@expo-google-fonts/roboto-condensed';
 import { AuthProvider, useAuth } from '../src/context/AuthContext';
+import { NotificationsProvider } from '../src/context/NotificationsContext';
 import { LanguageProvider } from '../src/context/LanguageContext';
 import { ThemeProvider, useThemeContext } from '../src/context/ThemeContext';
 import { fonts } from '../src/theme/typography';
@@ -53,9 +54,11 @@ function AppContent() {
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <LanguageProvider>
         <AuthProvider>
-          <AuthGuard>
-            <Slot />
-          </AuthGuard>
+          <NotificationsProvider>
+            <AuthGuard>
+              <Slot />
+            </AuthGuard>
+          </NotificationsProvider>
         </AuthProvider>
       </LanguageProvider>
     </>

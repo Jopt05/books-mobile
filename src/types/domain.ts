@@ -39,6 +39,10 @@ export interface Review {
   createdAt: string;
   updatedAt: string;
   user: { id: string; username: string; avatar: string | null };
+  /** Number of likes on the review. Absent in older responses. */
+  likesCount?: number;
+  /** Whether the current user liked the review (false when anonymous). */
+  isLiked?: boolean;
 }
 
 export type ActivityType = 'ADDED_TO_SHELF' | 'STARTED_READING' | 'FINISHED_READING' | 'REVIEWED' | 'STARTED_DISCUSSION';
