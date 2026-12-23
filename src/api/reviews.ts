@@ -47,3 +47,18 @@ export async function getUserReviews(
 export async function deleteReview(id: string): Promise<void> {
   await client.delete(`/reviews/${id}`);
 }
+
+export interface ReviewLikeResult {
+  liked: boolean;
+  likesCount: number;
+}
+
+export async function likeReview(id: string): Promise<ReviewLikeResult> {
+  const { data } = await client.post<ReviewLikeResult>(`/reviews/${id}/like`);
+  return data;
+}
+
+export async function unlikeReview(id: string): Promise<ReviewLikeResult> {
+  const { data } = await client.delete<ReviewLikeResult>(`/reviews/${id}/like`);
+  return data;
+}

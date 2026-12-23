@@ -19,6 +19,7 @@ export default function MainLayout() {
       <Stack.Screen name="user" />
       <Stack.Screen name="discussion" />
       <Stack.Screen name="network" />
+      <Stack.Screen name="notifications" />
     </Stack>
   );
 }
