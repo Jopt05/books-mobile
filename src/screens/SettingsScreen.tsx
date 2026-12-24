@@ -11,6 +11,7 @@ import { useAuth } from '../context/AuthContext';
 import { useImport } from '../hooks/useImport';
 import { useNotificationPreferences } from '../hooks/useNotificationPreferences';
 import { useNotificationsContext } from '../context/NotificationsContext';
+import { usePushToken } from '../hooks/usePushToken';
 import { FadeIn } from '../components/FadeIn';
 import { Loader } from '../components/Loader';
 import { AppHeader } from '../components/AppHeader';
@@ -31,6 +32,7 @@ export function SettingsScreen() {
   const [showReportModal, setShowReportModal] = useState(false);
   const { refresh } = useNotificationsContext();
   const prefs = useNotificationPreferences({ onChange: refresh });
+  const push = usePushToken();
 
   const sources: { key: ImportSource; label: string }[] = [
     { key: 'goodreads', label: 'Goodreads' },
@@ -120,6 +122,28 @@ export function SettingsScreen() {
             ) : null}
           </View>
         </FadeIn>
+
+        {/* TEMPORARY: manual push token test (dev builds only). Remove with the push spec. */}
+        {__DEV__ && (
+          <View style={[styles.card, styles.notifCard, { backgroundColor: colors.card }]}>
+            <Text style={[styles.cardTitle, { color: colors.text }]}>Push test (dev)</Text>
+            <TouchableOpacity
+              style={[styles.resetBtn, { backgroundColor: colors.border }]}
+              onPress={push.request}
+              disabled={push.loading}
+            >
+              <Text style={[styles.resetText, { color: colors.textSecondary }]}>
+                {push.loading ? '...' : 'Get Expo push token'}
+              </Text>
+            </TouchableOpacity>
+            {push.token ? (
+              <Text selectable style={[styles.switchDesc, { color: colors.text }]}>{push.token}</Text>
+            ) : null}
+            {push.error ? (
+              <Text style={[styles.errorText, { color: colors.error }]}>{push.error}</Text>
+            ) : null}
+          </View>
+        )}
 
         {/* Import Section Card */}
         <FadeIn direction="up">

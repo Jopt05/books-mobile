@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import { ActivityIndicator, View, Text, TextInput } from 'react-native';
 import { Slot, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as Notifications from 'expo-notifications';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useFonts, RobotoCondensed_400Regular, RobotoCondensed_700Bold } from '@expo-google-fonts/roboto-condensed';
@@ -11,6 +12,17 @@ import { NotificationsProvider } from '../src/context/NotificationsContext';
 import { LanguageProvider } from '../src/context/LanguageContext';
 import { ThemeProvider, useThemeContext } from '../src/context/ThemeContext';
 import { fonts } from '../src/theme/typography';
+
+// Show notifications while the app is in the foreground too.
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
 
 // Apply Roboto Condensed globally to all Text and TextInput components
 (Text as any).defaultProps = (Text as any).defaultProps || {};
