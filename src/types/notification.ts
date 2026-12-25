@@ -33,4 +33,6 @@ export interface UnreadCount {
 export interface NotificationPreferences {
   inAppEnabled: boolean;
   emailEnabled: boolean;
+  pushEnabled: boolean;
+  language: 'es' | 'en';
 }

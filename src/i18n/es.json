@@ -310,5 +310,11 @@
   "notificationSettings.saved": "Preferencias guardadas",
   "notificationSettings.loadError": "No se pudieron cargar tus preferencias de notificaciones.",
   "notificationSettings.saveError": "No se pudo guardar tu preferencia. Inténtalo de nuevo.",
-  "notificationSettings.retry": "Reintentar"
+  "notificationSettings.retry": "Reintentar",
+  "notificationSettings.push": "Notificaciones push",
+  "notificationSettings.pushDesc": "Recibe avisos en este dispositivo aunque la app esté cerrada.",
+  "notificationSettings.pushDenied": "El permiso de notificaciones está desactivado. Actívalo en los ajustes del sistema para recibir push.",
+  "notificationSettings.pushUnsupported": "Este dispositivo no admite notificaciones push.",
+  "notificationSettings.pushSaveError": "No se pudo actualizar las notificaciones push. Inténtalo de nuevo.",
+  "notificationSettings.openSettings": "Abrir ajustes"
 }
