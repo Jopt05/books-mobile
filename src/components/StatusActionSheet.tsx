@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface StatusActionSheetProps {
   visible: boolean;
-  bookTitle: string;
+  bookTitle?: string;
   currentStatus: BookStatus | null;
   onSelectStatus: (status: BookStatus) => void;
   onRemove?: () => void;
