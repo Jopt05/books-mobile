@@ -11,6 +11,23 @@ import { NotificationsProvider } from '../src/context/NotificationsContext';
 import { LanguageProvider } from '../src/context/LanguageContext';
 import { ThemeProvider, useThemeContext } from '../src/context/ThemeContext';
 import { fonts } from '../src/theme/typography';
+import { configureForegroundHandler } from '../src/services/pushNotifications';
+import { usePushInitialPrompt } from '../src/hooks/usePushInitialPrompt';
+import { usePushRegistration } from '../src/hooks/usePushRegistration';
+import { useLanguageSync } from '../src/hooks/useLanguageSync';
+import { usePushNavigation } from '../src/hooks/usePushNavigation';
+
+// Show notifications while the app is in the foreground too.
+configureForegroundHandler();
+
+// Push lifecycle: mounted inside AuthProvider, LanguageProvider and the Router.
+function PushLifecycle() {
+  usePushInitialPrompt();
+  usePushRegistration();
+  useLanguageSync();
+  usePushNavigation();
+  return null;
+}
 
 // Apply Roboto Condensed globally to all Text and TextInput components
 (Text as any).defaultProps = (Text as any).defaultProps || {};
@@ -56,6 +73,7 @@ function AppContent() {
         <AuthProvider>
           <NotificationsProvider>
             <AuthGuard>
+              <PushLifecycle />
               <Slot />
             </AuthGuard>
           </NotificationsProvider>

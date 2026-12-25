@@ -4,6 +4,7 @@ import { User, AuthResponse, LoginPayload, RegisterPayload } from '../types/auth
 import * as authApi from '../api/auth';
 import { getProfile } from '../api/users';
 import { setOnLogout } from '../api/client';
+import { unregisterStoredPushToken } from '../services/pushNotifications';
 
 interface AuthContextValue {
   user: User | null;
@@ -31,6 +32,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
+    // Remove this device's push token from the backend while the session is still valid.
+    try {
+      await unregisterStoredPushToken();
+    } catch {
+      // Never block logout
+    }
     await SecureStore.deleteItemAsync('accessToken');
     await SecureStore.deleteItemAsync('refreshToken');
     await SecureStore.deleteItemAsync('user');

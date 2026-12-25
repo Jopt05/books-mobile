@@ -310,5 +310,11 @@
   "notificationSettings.saved": "Preferences saved",
   "notificationSettings.loadError": "Could not load your notification preferences.",
   "notificationSettings.saveError": "Could not save your preference. Try again.",
-  "notificationSettings.retry": "Retry"
+  "notificationSettings.retry": "Retry",
+  "notificationSettings.push": "Push notifications",
+  "notificationSettings.pushDesc": "Get alerts on this device even when the app is closed.",
+  "notificationSettings.pushDenied": "Notification permission is turned off. Enable it in system settings to receive push notifications.",
+  "notificationSettings.pushUnsupported": "This device does not support push notifications.",
+  "notificationSettings.pushSaveError": "Could not update push notifications. Try again.",
+  "notificationSettings.openSettings": "Open settings"
 }
