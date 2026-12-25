@@ -36,3 +36,7 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 .agents/
+# Firebase service account private key (never commit)
+firebase-file.json
+# Firebase client config (provided to EAS as GOOGLE_SERVICES_JSON file variable)
+google-services.json

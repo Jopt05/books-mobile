@@ -11,6 +11,7 @@ import { useAuth } from '../context/AuthContext';
 import { useImport } from '../hooks/useImport';
 import { useNotificationPreferences } from '../hooks/useNotificationPreferences';
 import { useNotificationsContext } from '../context/NotificationsContext';
+import { usePushToggle } from '../hooks/usePushToggle';
 import { FadeIn } from '../components/FadeIn';
 import { Loader } from '../components/Loader';
 import { AppHeader } from '../components/AppHeader';
@@ -31,6 +32,7 @@ export function SettingsScreen() {
   const [showReportModal, setShowReportModal] = useState(false);
   const { refresh } = useNotificationsContext();
   const prefs = useNotificationPreferences({ onChange: refresh });
+  const pushToggle = usePushToggle(prefs);
 
   const sources: { key: ImportSource; label: string }[] = [
     { key: 'goodreads', label: 'Goodreads' },
@@ -103,6 +105,32 @@ export function SettingsScreen() {
                     accessibilityLabel={t('notificationSettings.email')}
                   />
                 </View>
+                <View style={styles.switchRow}>
+                  <View style={styles.switchLabels}>
+                    <Text style={[styles.switchTitle, { color: colors.text }]}>{t('notificationSettings.push')}</Text>
+                    <Text style={[styles.switchDesc, { color: colors.textSecondary }]}>{t('notificationSettings.pushDesc')}</Text>
+                  </View>
+                  <Switch
+                    value={pushToggle.enabled}
+                    onValueChange={() => pushToggle.toggle()}
+                    disabled={pushToggle.saving || !pushToggle.supported}
+                    trackColor={{ true: colors.primary, false: colors.border }}
+                    accessibilityLabel={t('notificationSettings.push')}
+                  />
+                </View>
+                {!pushToggle.supported ? (
+                  <Text style={[styles.switchDesc, { color: colors.textSecondary }]}>{t('notificationSettings.pushUnsupported')}</Text>
+                ) : pushToggle.permission === 'denied' ? (
+                  <>
+                    <Text style={[styles.switchDesc, { color: colors.textSecondary }]}>{t('notificationSettings.pushDenied')}</Text>
+                    <TouchableOpacity style={[styles.resetBtn, styles.pushSettingsBtn, { backgroundColor: colors.border }]} onPress={pushToggle.openSettings}>
+                      <Text style={[styles.resetText, { color: colors.textSecondary }]}>{t('notificationSettings.openSettings')}</Text>
+                    </TouchableOpacity>
+                  </>
+                ) : null}
+                {pushToggle.error ? (
+                  <Text style={[styles.errorText, { color: colors.error }]}>{t('notificationSettings.pushSaveError')}</Text>
+                ) : null}
                 {prefs.saved && !prefs.error ? (
                   <Text style={[styles.switchDesc, { color: colors.textSecondary }]}>{t('notificationSettings.saved')}</Text>
                 ) : null}
@@ -312,6 +340,7 @@ const styles = StyleSheet.create({
   detailTitle: { fontSize: 14, flex: 1, marginRight: 8 },
   detailStatus: { fontSize: 14 },
   resetBtn: { marginTop: 16, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignSelf: 'flex-start' },
+  pushSettingsBtn: { marginTop: 8 },
   resetText: { fontSize: 14, fontFamily: fonts.bold },
   deactivateCard: { marginTop: 16, borderWidth: 1 },
   deactivateBtn: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignSelf: 'flex-start' },

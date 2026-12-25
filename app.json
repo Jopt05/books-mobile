@@ -31,7 +31,8 @@
       "expo-font",
       "@react-native-community/datetimepicker",
       "expo-secure-store",
-      "expo-router"
+      "expo-router",
+      "expo-notifications"
     ],
     "owner": "jopt05",
     "extra": {
