@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 
 interface FieldErrors {
   email?: string;
@@ -27,8 +28,20 @@ interface UseAuthFormReturn {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function getAuthErrorMessage(error: any, t: (key: string) => string): string {
+  if (!error?.response) return t('auth.errors.connection');
+  const status: number | undefined = error.response.status;
+  const raw = error.response.data?.message;
+  const message = typeof raw === 'string' ? raw : Array.isArray(raw) ? String(raw[0] ?? '') : '';
+  if (/verify your email/i.test(message)) return t('auth.errors.emailNotVerified');
+  if (/deactivated/i.test(message)) return t('auth.errors.accountDeactivated');
+  if (/already registered/i.test(message)) return t('auth.errors.emailTaken');
+  if (status === 401) return t('auth.errors.invalidCredentials');
+  return t('auth.errors.generic');
+}
 export function useAuthForm(): UseAuthFormReturn {
   const { login, registerUser } = useAuth();
+  const { t } = useLanguage();
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
@@ -90,16 +103,15 @@ export function useAuthForm(): UseAuthFormReturn {
       if (isLogin) {
         await login({ email: email.trim(), password });
       } else {
-        const message = await registerUser({ email: email.trim(), username: username.trim(), password });
-        setSuccessMessage(message);
+        await registerUser({ email: email.trim(), username: username.trim(), password });
+        setSuccessMessage(t('auth.verifyEmailSent'));
       }
     } catch (error: any) {
-      const message = error?.response?.data?.message || 'Ocurrió un error. Inténtalo de nuevo.';
-      setGeneralError(typeof message === 'string' ? message : message[0] || 'Error');
+      setGeneralError(getAuthErrorMessage(error, t));
     } finally {
       setLoading(false);
     }
-  }, [validate, isLogin, email, username, password, login, registerUser]);
+  }, [validate, isLogin, email, username, password, login, registerUser, t]);
 
   return {
     isLogin,
