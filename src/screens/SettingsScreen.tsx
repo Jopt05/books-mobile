@@ -40,7 +40,14 @@ export function SettingsScreen() {
   ];
 
   const handlePickFile = async () => {
-    const res = await DocumentPicker.getDocumentAsync({ type: 'text/csv' });
+    const res = await DocumentPicker.getDocumentAsync({
+      type: [
+        'text/csv',
+        'text/comma-separated-values',
+        'application/csv',
+        'application/vnd.ms-excel'
+      ],
+    });
     if (res.canceled || !res.assets?.[0]) return;
 
     const file = res.assets[0];
