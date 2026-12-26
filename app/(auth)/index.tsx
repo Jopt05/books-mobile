@@ -13,11 +13,11 @@ export default function AuthScreen() {
   const { locale, setLocale, t } = useLanguage();
   const {
     isLogin, email, setEmail, username, setUsername, password, setPassword,
-    showPassword, togglePassword, errors, generalError, loading, handleSubmit, toggleMode
+    showPassword, togglePassword, errors, generalError, successMessage, loading, handleSubmit, toggleMode
   } = useAuthForm();
 
   return (
-    <KeyboardAvoidingView style={[styles.flex, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={[styles.flex, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}>
       <TouchableOpacity style={styles.themeBtn} onPress={toggleTheme}>
         <Ionicons name={isDark ? 'sunny-outline' : 'moon-outline'} size={22} color={colors.text} />
       </TouchableOpacity>
@@ -31,6 +31,7 @@ export default function AuthScreen() {
         </Text>
 
         {generalError ? <Text style={[styles.generalError, { color: colors.error }]}>{generalError}</Text> : null}
+        {successMessage ? <Text style={[styles.successText, { color: colors.primary }]}>{successMessage}</Text> : null}
 
         <View style={styles.field}>
           <TextInput
@@ -110,6 +111,7 @@ const styles = StyleSheet.create({
   eyeBtn: { position: 'absolute', right: 14, top: 14 },
   errorText: { fontSize: 14, marginTop: 4 },
   generalError: { fontSize: 14, textAlign: 'center', marginBottom: 12 },
+  successText: { fontSize: 14, textAlign: 'center', marginBottom: 12 },
   submitBtn: { padding: 14, borderRadius: 8, alignItems: 'center', marginTop: 8 },
   submitText: { color: '#FFFFFF', fontSize: 16, fontFamily: fonts.bold },
   link: { fontSize: 14, textAlign: 'center', marginTop: 16 },
