@@ -6,16 +6,16 @@ import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { useFonts, RobotoCondensed_400Regular, RobotoCondensed_700Bold } from '@expo-google-fonts/roboto-condensed';
-import { AuthProvider, useAuth } from '../src/context/AuthContext';
-import { NotificationsProvider } from '../src/context/NotificationsContext';
-import { LanguageProvider } from '../src/context/LanguageContext';
-import { ThemeProvider, useThemeContext } from '../src/context/ThemeContext';
-import { fonts } from '../src/theme/typography';
-import { configureForegroundHandler } from '../src/services/pushNotifications';
-import { usePushInitialPrompt } from '../src/hooks/usePushInitialPrompt';
-import { usePushRegistration } from '../src/hooks/usePushRegistration';
-import { useLanguageSync } from '../src/hooks/useLanguageSync';
-import { usePushNavigation } from '../src/hooks/usePushNavigation';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { NotificationsProvider } from '@/context/NotificationsContext';
+import { LanguageProvider } from '@/context/LanguageContext';
+import { ThemeProvider, useThemeContext } from '@/context/ThemeContext';
+import { fonts } from '@/theme/typography';
+import { configureForegroundHandler } from '@/services/pushNotifications';
+import { usePushInitialPrompt } from '@/hooks/usePushInitialPrompt';
+import { usePushRegistration } from '@/hooks/usePushRegistration';
+import { useLanguageSync } from '@/hooks/useLanguageSync';
+import { usePushNavigation } from '@/hooks/usePushNavigation';
 
 // Show notifications while the app is in the foreground too.
 configureForegroundHandler();

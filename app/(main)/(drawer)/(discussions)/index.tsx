@@ -1,1 +1,1 @@
-export { DiscussionsScreen as default } from '../../../../src/screens/DiscussionsScreen';
+export { DiscussionsScreen as default } from '@/screens/DiscussionsScreen';
