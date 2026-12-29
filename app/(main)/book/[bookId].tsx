@@ -1,1 +1,1 @@
-export { BookDetailScreen as default } from '../../../src/screens/BookDetailScreen';
+export { BookDetailScreen as default } from '@/screens/BookDetailScreen';

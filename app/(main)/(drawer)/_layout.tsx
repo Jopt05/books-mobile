@@ -1,7 +1,7 @@
 import React from 'react';
 import { Drawer } from 'expo-router/drawer';
-import { DrawerContent } from '../../../src/components/DrawerContent';
-import { useTheme } from '../../../src/hooks/useTheme';
+import { DrawerContent } from '@/components/DrawerContent';
+import { useTheme } from '@/hooks/useTheme';
 
 export default function DrawerLayout() {
   const { colors } = useTheme();

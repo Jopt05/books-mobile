@@ -1,1 +1,1 @@
-export { ImportScreen as default } from '../../../../src/screens/ImportScreen';
+export { ImportScreen as default } from '@/screens/ImportScreen';

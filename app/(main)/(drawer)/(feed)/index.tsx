@@ -1,1 +1,1 @@
-export { FeedScreen as default } from '../../../../src/screens/FeedScreen';
+export { FeedScreen as default } from '@/screens/FeedScreen';

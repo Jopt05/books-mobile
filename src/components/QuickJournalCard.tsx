@@ -58,7 +58,7 @@ export function QuickJournalCard({ onEntryCreated }: QuickJournalCardProps) {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.card, borderColor: colors.primary + '33' }]}>
+    <View style={[styles.container, { backgroundColor: colors.card }]}>
       {/* Header */}
       <View style={styles.header}>
         <Ionicons name="create-outline" size={22} color={colors.primary} />
