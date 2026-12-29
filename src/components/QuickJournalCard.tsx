@@ -96,10 +96,10 @@ export function QuickJournalCard({ onEntryCreated }: QuickJournalCardProps) {
       {/* Progress row */}
       <View style={styles.progressRow}>
         <TouchableOpacity
-          style={[styles.modeToggle, { backgroundColor: colors.border }]}
+          style={[styles.modeToggle, { backgroundColor: colors.primary }]}
           onPress={() => setProgressMode(progressMode === 'page' ? 'percentage' : 'page')}
         >
-          <Text style={[styles.modeToggleText, { color: colors.textSecondary }]}>
+          <Text style={[styles.submitText]}>
             {progressMode === 'page' ? t('quickJournal.modePage') : t('quickJournal.modePercentage')}
           </Text>
         </TouchableOpacity>
